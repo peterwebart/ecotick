@@ -1,5 +1,5 @@
 import { ServicePageTemplate } from "@/components/service/ServicePageTemplate";
-import { QuoteWizard } from "@/components/quote/QuoteWizard";
+import { JobberRequestForm } from "@/components/quote/JobberRequestForm";
 import { Container } from "@/components/ui/Container";
 import { largeProperty as page } from "@/content/services";
 import { images } from "@/content/images";
@@ -25,10 +25,10 @@ export default function Page() {
       />
 
       {/*
-        Brief section 10 asks for a dedicated B2B lead form here. Rather than
-        maintain a second form, the shared wizard opens pre-branched: property
-        type is already set, so it starts on step 2 with the acreage, buildings
-        and headcount questions active.
+        Brief section 10 asks for a dedicated B2B lead form here. It shows the
+        same Jobber request form as /get-a-quote. To ask large properties
+        different questions, create a second form in Jobber and point this page
+        at it.
       */}
       <section aria-labelledby="lp-form-heading" className="bg-surface-alt py-16">
         <Container className="grid gap-10 lg:grid-cols-[1fr_1.3fr]">
@@ -40,7 +40,7 @@ export default function Page() {
               Tell us the acreage, how the land is used and any current pest concerns. We will use these details to prepare a zoned treatment plan and a quote.
             </p>
           </div>
-          <QuoteWizard initialPropertyType="Large property" />
+          <JobberRequestForm lazy />
         </Container>
       </section>
     </>

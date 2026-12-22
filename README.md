@@ -62,7 +62,7 @@ src/
     ui/           Button, Container, Section, Eyebrow, ImageSlot
     layout/       Header, Footer, MobileBar, Logo
     home/         the ten homepage sections
-    quote/        QuoteWizard
+    quote/        JobberRequestForm (live), QuoteWizard (previous form, not shown)
   content/        typed content, shaped to mirror future Payload collections
   lib/            seo.ts, schema.ts, analytics.ts
 ```
@@ -121,7 +121,8 @@ Sources block and needs its exact URL verified by hand.
 `NEXT_PUBLIC_GA4_ID` is set. Verified both ways. Custom events
 (`quote_started`, `quote_submitted`, `phone_clicked`, `email_clicked`,
 `service_cta_clicked`) push to `dataLayer`; register them as conversions in the
-GA4 UI.
+GA4 UI. `quote_submitted` does not fire while the Jobber form is live; see
+`GTM-SETUP.md` section 4.
 
 One caveat on the build: it was verified in a sandbox without access to Google
 Fonts, so the two `next/font/google` calls in `app/layout.tsx` were stubbed for

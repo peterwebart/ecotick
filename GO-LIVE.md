@@ -103,6 +103,12 @@ rather than assume.
 
 ## 4. Known items, none blocking
 
+**New requests are announced by Jobber, not by this site.** The live quote form
+is Jobber's (`jobberForm` in `src/content/site.ts`). Jobber emails one chosen
+person, or every admin user if the reply-to for requests is left as the sender:
+Settings > Emails & Text Messages > Email Reply Settings. The four-mailbox list
+below applies only to the site's own form, which no page shows at the moment.
+
 **Quote emails go to four mailboxes** — `info@`, `shawn@`, `admin@` and
 `edward@eco-ticksolutions.ca` — listed in `QUOTE_OFFICE_RECIPIENTS` in
 `src/lib/mail.ts`. To add or remove someone, edit that list and redeploy.
@@ -195,13 +201,13 @@ further code:
 
 | Event | Fires when |
 |---|---|
-| `quote_started` | First interaction with the quote form |
-| `quote_submitted` | Server confirms the lead — with `propertyType` and `preferredContact` |
+| `quote_started` | First click or tab into the Jobber quote form |
+| `quote_submitted` | Never, while the Jobber form is live. The site's own form fires it (GTM-SETUP.md, section 4) |
 | `phone_clicked` | Any `tel:` link, with a `location` parameter |
 | `email_clicked` | Any `mailto:` link |
 | `service_cta_clicked` | CTA buttons, with a `location` parameter |
 
-`quote_submitted` is the one to mark as a conversion. `/thank-you` also works as
+With the site's own form, `quote_submitted` is the one to mark as a conversion. `/thank-you` also works as
 a destination trigger if you prefer a URL-based goal.
 
 ## 4d. Photography — all real now

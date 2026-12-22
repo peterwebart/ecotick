@@ -1,5 +1,5 @@
 import { Container } from "@/components/ui/Container";
-import { QuoteWizard } from "@/components/quote/QuoteWizard";
+import { JobberRequestForm } from "@/components/quote/JobberRequestForm";
 import { buildMetadata } from "@/lib/seo";
 import { site } from "@/content/site";
 
@@ -18,7 +18,7 @@ export default function QuotePage() {
           Get your free tick &amp; mosquito control quote.
         </h1>
         <p className="mt-5 text-lead text-ink-700">
-          Complete four quick steps so we can understand your property, confirm service availability and prepare a tailored quote.
+          Tell us about your property so we can confirm service availability and prepare a tailored quote.
         </p>
         <p className="mt-6 text-sm text-ink-700">
           Would you prefer to discuss your property by phone?{" "}
@@ -27,7 +27,7 @@ export default function QuotePage() {
           </a>
         </p>
       </div>
-      <QuoteWizard />
+      <JobberRequestForm />
     </Container>
   );
 }

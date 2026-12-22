@@ -22,17 +22,13 @@ export default function PrivacyPage() {
         <section>
           <h2 className="text-h2 font-display">What we collect</h2>
           <p className="mt-4 leading-relaxed text-ink-700">
-            When you use our quote form we ask for your first and last name,
-            email address, phone number, property address, property type and
-            size, when you would like service to start, how you prefer to be
-            contacted, your consent to receive communications from us, and
-            anything you choose to tell us in the notes field. Commercial and
-            large-property enquiries also ask for approximate acreage, number of
-            buildings and typical number of people on site.
+            When you use our quote form we ask for your name, email address,
+            phone number and property address, and for details about the
+            property and the service you need. The form also records whether you
+            agree to receive messages from us.
           </p>
           <p className="mt-4 leading-relaxed text-ink-700">
-            That is the whole list. We do not ask for payment details through
-            this website.
+            We do not ask for payment details through this website.
           </p>
         </section>
 
@@ -53,6 +49,20 @@ export default function PrivacyPage() {
             trade your information, and we do not pass it to other companies for
             their marketing.
           </p>
+          <p className="mt-4 leading-relaxed text-ink-700">
+            Our quote form is provided by Jobber, the software we use to manage
+            requests and quotes. What you send through it is stored in our
+            Jobber account and is also covered by{" "}
+            <a
+              href="https://www.getjobber.com/privacy-policy/"
+              target="_blank"
+              rel="noopener"
+              className="underline underline-offset-2"
+            >
+              Jobber&apos;s privacy policy
+            </a>
+            .
+          </p>
         </section>
 
         <section>
@@ -67,7 +77,8 @@ export default function PrivacyPage() {
           <p className="mt-4 leading-relaxed text-ink-700">
             Our contact and service-area pages embed a Google Map. Loading that
             map involves a request to Google, which is subject to Google&apos;s
-            own privacy terms.
+            own privacy terms. Our quote pages embed the Jobber form in the same
+            way, so loading them involves a request to Jobber.
           </p>
         </section>
 

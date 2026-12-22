@@ -74,6 +74,19 @@ additive and covers only client-side navigation.
 
 ## 4. Conversion tag
 
+> **The live quote form is Jobber's, so nothing in this section fires today.**
+> The form is a page on Jobber's domain shown in a frame, and Jobber does not
+> tell this site when a request has been sent. `quote_submitted` is never pushed
+> and nobody lands on `/thank-you`, so tags built on either one count nothing.
+>
+> Jobber can send its own `generate_lead` event to GA4: Settings > Requests and
+> Bookings > **...** beside the form > Add tracking. For a form embedded on a
+> website, Jobber says this may not work reliably, because most browsers other
+> than Chrome block the cookies it needs.
+>
+> What follows describes the site's own form, `QuoteWizard`. It is still in the
+> code but no page shows it.
+
 The quote submission is a **real document load**, so the destination page fires
 the normal container-load pageview. You can key the conversion either way:
 
@@ -96,8 +109,8 @@ No extra code needed; build Custom Event triggers on these:
 
 | Event | Parameters |
 |---|---|
-| `quote_started` | — |
-| `quote_submitted` | `propertyType`, `preferredContact`, `reference` |
+| `quote_started` | — (first click or tab into the Jobber form) |
+| `quote_submitted` | `propertyType`, `preferredContact`, `reference` (site's own form only; see section 4) |
 | `phone_clicked` | `location` |
 | `service_cta_clicked` | `location` |
 
@@ -136,7 +149,9 @@ includes the query string if there was one.
 
 ### Submitting the quote form
 
-6. `quote_started` on first interaction with the form.
+6. `quote_started` on first interaction with the form. With the Jobber form live
+   this is the last event you will see; steps 7 and 8 apply only to the site's
+   own form.
 7. `quote_submitted` with `reference` populated.
 8. The page reloads — **the Preview panel restarts** at `Container Loaded` for
    `/thank-you`. That restart is the proof the navigation is a real document

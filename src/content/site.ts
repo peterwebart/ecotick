@@ -41,6 +41,18 @@ export const site = {
 
   serviceArea: "Ontario",
 
+  /**
+   * The Jobber request form shown on the quote pages. Its questions, and who is
+   * emailed about a new request, are set in Jobber (Settings), not here. To show
+   * a different Jobber form, change the form number, 5081606, in both links.
+   */
+  jobberForm: {
+    embedUrl:
+      "https://clienthub.getjobber.com/hubs/68b0dd9d-b1d7-4e87-81c3-7f6610837f42/public/requests/5081606/embedded_new",
+    pageUrl:
+      "https://clienthub.getjobber.com/hubs/68b0dd9d-b1d7-4e87-81c3-7f6610837f42/public/requests/5081606/new",
+  },
+
   /** Public path of the brand mark, for Organization structured data. */
   logo: {
     path: "/images/eco-tick/brand/eco-tick-solutions-logo.png",
